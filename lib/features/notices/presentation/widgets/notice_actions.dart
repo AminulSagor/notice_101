@@ -20,8 +20,15 @@ class NoticeActions {
 
   /// Opens the card in place and marks it read at once.
   void open(Notice notice) {
-    _ref.read(expandedNoticeProvider.notifier).toggle(notice.id);
-    if (!notice.isRead) markRead(notice.id);
+    final toggled = _ref
+        .read(expandedNoticeProvider.notifier)
+        .toggle(notice.id);
+    if (toggled && !notice.isRead) markRead(notice.id);
+  }
+
+  /// Reload from the error view, by button or by pulling down.
+  Future<void> retryLoad() async {
+    _ref.read(noticesControllerProvider.notifier).retry();
   }
 
   Future<void> markRead(String id) async {

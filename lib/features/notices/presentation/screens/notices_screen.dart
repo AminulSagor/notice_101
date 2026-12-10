@@ -36,8 +36,9 @@ class NoticesScreen extends ConsumerWidget {
               child: const _EmptyView(),
             );
     } else {
-      body = _ErrorView(
-        onRetry: ref.read(noticesControllerProvider.notifier).retry,
+      body = RefreshIndicator(
+        onRefresh: actions.retryLoad,
+        child: _ErrorView(onRetry: actions.retryLoad),
       );
     }
 

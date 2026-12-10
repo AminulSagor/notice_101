@@ -34,6 +34,24 @@ brief says both.
 
 > just do the coding i will manually do the thing but do the push as asked
 
+## Prompt 6
+
+> all coding part done??
+
+## Prompt 7
+
+> can you recheck the doc if anything missing add them
+
+Attached: `Assessment Brief.pdf` again.
+
+## Prompt 8
+
+> do it with best effort
+
+The AI rechecked the brief point by point and added: pull to refresh on the
+error view, a guard so a double tap does not open and close a card, and
+kept the selected chip and open card alive across reloads.
+
 ## What the AI did and what I checked
 
 - Wrote the code, translations, mock data, README and this log.

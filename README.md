@@ -98,6 +98,10 @@ survive a restart.
   `NoticeException`. The UI only shows translated, friendly text.
 - **Riverpod retry is off** (`ProviderScope(retry: ...)`). Riverpod 3 retries
   failed providers by default, which would hide the error state.
+- **Taps are guarded twice.** A quick double tap on a card does not open
+  and close it again (350 ms window), and no notice is saved twice.
+- **Pull to refresh everywhere.** The list, the empty views and the error
+  view can all be pulled down; on the error view it works like Retry.
 - **Pull to refresh keeps the list.** A failed refresh keeps what is on screen
   and shows a snackbar instead of replacing the list with the error view.
 - **Unread is obvious without colour.** Unread cards have a bold title and a
