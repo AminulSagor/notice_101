@@ -1,0 +1,71 @@
+{
+  "app": {
+    "title": "নোটিশ"
+  },
+  "actions": {
+    "markAllRead": "সব পড়া হয়েছে",
+    "retry": "আবার চেষ্টা করুন",
+    "undo": "ফিরিয়ে নিন",
+    "changeLanguage": "ভাষা পরিবর্তন",
+    "debugMenu": "ডিবাগ সুইচ",
+    "markRead": "পড়া হিসেবে চিহ্নিত করুন",
+    "markUnread": "অপঠিত হিসেবে চিহ্নিত করুন"
+  },
+  "language": {
+    "switchTo": "English"
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "অপঠিত",
+    "label": "নোটিশ ফিল্টার"
+  },
+  "category": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "notice": {
+    "new": "নতুন",
+    "unread": "অপঠিত",
+    "read": "পঠিত",
+    "unreadCount": "{}টি অপঠিত",
+    "attachment": "সংযুক্তি",
+    "linkCopied": "লিংক কপি হয়েছে",
+    "expandHint": "পড়তে ট্যাপ করুন",
+    "collapseHint": "বন্ধ করতে ট্যাপ করুন"
+  },
+  "time": {
+    "justNow": "এইমাত্র",
+    "minutesAgo": "{} মিনিট আগে",
+    "hoursAgo": "{} ঘণ্টা আগে",
+    "yesterday": "গতকাল"
+  },
+  "states": {
+    "emptyTitle": "এখনো কোনো নোটিশ নেই",
+    "emptyMessage": "আপনার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caughtUpTitle": "সব পড়া শেষ",
+    "caughtUpMessage": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই। দারুণ!",
+    "categoryEmptyTitle": "এখানে এখনো কিছু নেই",
+    "categoryEmptyMessage": "এই বিভাগের নোটিশ এখানে দেখা যাবে",
+    "errorTitle": "নোটিশ লোড করা যায়নি",
+    "errorMessage": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    "loading": "নোটিশ লোড হচ্ছে"
+  },
+  "snackbar": {
+    "markReadFailed": "পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "markUnreadFailed": "অপঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "markAllReadFailed": "সব পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "refreshFailed": "রিফ্রেশ করা যায়নি। আগের নোটিশ দেখানো হচ্ছে।",
+    "markedRead": "পড়া হিসেবে চিহ্নিত",
+    "markedUnread": "অপঠিত হিসেবে চিহ্নিত",
+    "allMarkedRead": "সব পড়া শেষ"
+  },
+  "debug": {
+    "title": "ডিবাগ সুইচ",
+    "subtitle": "ব্যর্থ করার সুইচ একবার কাজ করে, তারপর নিজে বন্ধ হয়ে যায়।",
+    "failNextLoad": "পরের লোড ব্যর্থ করুন",
+    "failNextSave": "পরের সেভ ব্যর্থ করুন",
+    "emptyResponse": "লোডে কোনো নোটিশ ফেরত দিন না",
+    "resetReadState": "পড়ার অবস্থা মক ডেটায় ফেরান"
+  }
+}

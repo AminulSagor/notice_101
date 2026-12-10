@@ -1,0 +1,71 @@
+{
+  "app": {
+    "title": "Notices"
+  },
+  "actions": {
+    "markAllRead": "Mark all read",
+    "retry": "Retry",
+    "undo": "Undo",
+    "changeLanguage": "Change language",
+    "debugMenu": "Debug switches",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread"
+  },
+  "language": {
+    "switchTo": "বাংলা"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "label": "Filter notices"
+  },
+  "category": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "notice": {
+    "new": "New",
+    "unread": "Unread",
+    "read": "Read",
+    "unreadCount": "{} unread",
+    "attachment": "Attachment",
+    "linkCopied": "Link copied",
+    "expandHint": "Tap to read",
+    "collapseHint": "Tap to close"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{} min ago",
+    "hoursAgo": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "states": {
+    "emptyTitle": "No notices yet",
+    "emptyMessage": "New notices from your school show up here",
+    "caughtUpTitle": "You're all caught up",
+    "caughtUpMessage": "No unread notices right now. Nice work!",
+    "categoryEmptyTitle": "Nothing here yet",
+    "categoryEmptyMessage": "Notices in this category show up here",
+    "errorTitle": "Couldn't load notices",
+    "errorMessage": "Check your connection and try again.",
+    "loading": "Loading notices"
+  },
+  "snackbar": {
+    "markReadFailed": "Couldn't mark as read",
+    "markUnreadFailed": "Couldn't mark as unread",
+    "markAllReadFailed": "Couldn't mark all as read",
+    "refreshFailed": "Couldn't refresh. Showing your last notices.",
+    "markedRead": "Marked as read",
+    "markedUnread": "Marked as unread",
+    "allMarkedRead": "All caught up"
+  },
+  "debug": {
+    "title": "Debug switches",
+    "subtitle": "Fail switches fire once, then turn themselves off.",
+    "failNextLoad": "Fail the next load",
+    "failNextSave": "Fail the next save",
+    "emptyResponse": "Answer loads with no notices",
+    "resetReadState": "Reset read state to mock data"
+  }
+}
