@@ -160,7 +160,7 @@ All on one phone. Files are in [`docs/screenshots/`](docs/screenshots/).
 | --- | --- | --- | --- |
 | <img src="docs/screenshots/05_empty.jpg" width="200"> | <img src="docs/screenshots/06_error.jpg" width="200"> | <img src="docs/screenshots/07_caught_up.jpg" width="200"> | <img src="docs/screenshots/08_dark_bangla.jpg" width="200"> |
 
-Screen recording (30 seconds): _link to be added_
+Screen recording (30 seconds): [watch on Google Drive](https://drive.google.com/file/d/1jt_zN9QsFz2otgC0OtVsh_wTWHSvVUig/view?usp=sharing)
 
 ## AI usage log
 
