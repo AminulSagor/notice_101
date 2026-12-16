@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -34,6 +34,10 @@ class NoticeActions {
   Future<void> markRead(String id) async {
     final result = await _controller.markAsRead(id);
     if (result == SaveResult.rolledBack) {
+      // The notice goes back to unread and closed, as before the tap.
+      if (_ref.read(expandedNoticeProvider) == id) {
+        _ref.read(expandedNoticeProvider.notifier).collapse();
+      }
       _show(
         'snackbar.markReadFailed'.tr(),
         actionLabel: 'actions.retry'.tr(),
@@ -99,16 +103,48 @@ class NoticeActions {
     _show('notice.linkCopied'.tr());
   }
 
+  /// Dark pill with the message on the left and a bold, upper-case amber
+  /// action (RETRY / UNDO) on the right.
   void _show(String message, {String? actionLabel, VoidCallback? onAction}) {
-    _messenger
+    final hasAction = actionLabel != null && onAction != null;
+    final messenger = _messenger;
+    final theme = Theme.of(messenger.context);
+    final snackTheme = theme.snackBarTheme;
+    messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(message),
           persist: false,
-          action: actionLabel == null || onAction == null
-              ? null
-              : SnackBarAction(label: actionLabel, onPressed: onAction),
+          padding: EdgeInsetsDirectional.only(
+            start: 16,
+            end: hasAction ? 4 : 16,
+            top: hasAction ? 2 : 12,
+            bottom: hasAction ? 2 : 12,
+          ),
+          content: Row(
+            children: [
+              Expanded(child: Text(message)),
+              if (hasAction)
+                TextButton(
+                  onPressed: () {
+                    messenger.hideCurrentSnackBar(
+                      reason: SnackBarClosedReason.action,
+                    );
+                    onAction();
+                  },
+                  style: TextButton.styleFrom(
+                    foregroundColor: snackTheme.actionTextColor,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    minimumSize: const Size(48, 40),
+                    textStyle: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                  child: Text(actionLabel.toUpperCase()),
+                ),
+            ],
+          ),
         ),
       );
   }

@@ -26,8 +26,9 @@ String formatRelativeTime(DateTime time, DateTime now, Locale locale) {
     );
   }
   if (daysAgo == 1) return 'time.yesterday'.tr();
-  if (daysAgo < 7)
+  if (daysAgo < 7) {
     return localizeDigits(DateFormat.E(tag).format(time), locale);
+  }
   return localizeDigits(DateFormat.MMMd(tag).format(time), locale);
 }
 

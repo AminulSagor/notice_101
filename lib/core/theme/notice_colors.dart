@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Semantic colours for the notice board that the [ColorScheme] does not
 /// cover. Read through `context.noticeColors`.
@@ -12,6 +12,7 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
     required this.readCard,
     required this.readBorder,
     required this.iconTile,
+    required this.chipBorder,
     required this.skeleton,
     required this.emptyHalo,
     required this.errorHalo,
@@ -26,6 +27,7 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
   final Color readCard;
   final Color readBorder;
   final Color iconTile;
+  final Color chipBorder;
   final Color skeleton;
   final Color emptyHalo;
   final Color errorHalo;
@@ -43,6 +45,7 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
     Color? readCard,
     Color? readBorder,
     Color? iconTile,
+    Color? chipBorder,
     Color? skeleton,
     Color? emptyHalo,
     Color? errorHalo,
@@ -57,6 +60,7 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
       readCard: readCard ?? this.readCard,
       readBorder: readBorder ?? this.readBorder,
       iconTile: iconTile ?? this.iconTile,
+      chipBorder: chipBorder ?? this.chipBorder,
       skeleton: skeleton ?? this.skeleton,
       emptyHalo: emptyHalo ?? this.emptyHalo,
       errorHalo: errorHalo ?? this.errorHalo,
@@ -77,6 +81,7 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
       readCard: c(readCard, other.readCard),
       readBorder: c(readBorder, other.readBorder),
       iconTile: c(iconTile, other.iconTile),
+      chipBorder: c(chipBorder, other.chipBorder),
       skeleton: c(skeleton, other.skeleton),
       emptyHalo: c(emptyHalo, other.emptyHalo),
       errorHalo: c(errorHalo, other.errorHalo),

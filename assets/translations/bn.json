@@ -9,7 +9,8 @@
     "changeLanguage": "ভাষা পরিবর্তন",
     "debugMenu": "ডিবাগ সুইচ",
     "markRead": "পড়া হিসেবে চিহ্নিত করুন",
-    "markUnread": "অপঠিত হিসেবে চিহ্নিত করুন"
+    "markUnread": "অপঠিত হিসেবে চিহ্নিত করুন",
+    "moreOptions": "আরও অপশন"
   },
   "language": {
     "switchTo": "English"

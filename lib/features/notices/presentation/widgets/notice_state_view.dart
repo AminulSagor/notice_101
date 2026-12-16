@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 
@@ -8,20 +8,23 @@ import '../../../../core/theme/app_theme.dart';
 class NoticeStateView extends StatelessWidget {
   const NoticeStateView({
     super.key,
-    required this.icon,
+    this.icon,
+    this.iconColor,
+    this.artwork,
     required this.title,
     required this.message,
     required this.haloColor,
-    required this.iconColor,
     this.actionLabel,
     this.onAction,
   });
 
-  final IconData icon;
+  /// Either [icon] (tinted with [iconColor]) or a ready-made [artwork].
+  final IconData? icon;
+  final Color? iconColor;
+  final Widget? artwork;
   final String title;
   final String message;
   final Color haloColor;
-  final Color iconColor;
   final String? actionLabel;
   final VoidCallback? onAction;
 
@@ -49,11 +52,14 @@ class NoticeStateView extends StatelessWidget {
                       color: haloColor,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      icon,
-                      size: spacing.xxl + spacing.sm,
-                      color: iconColor,
-                    ),
+                    alignment: Alignment.center,
+                    child:
+                        artwork ??
+                        Icon(
+                          icon,
+                          size: spacing.xxl + spacing.sm,
+                          color: iconColor,
+                        ),
                   ),
                   SizedBox(height: spacing.lg),
                   Text(

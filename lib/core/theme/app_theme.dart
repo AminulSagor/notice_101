@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_palette.dart';
 import 'app_spacing.dart';
@@ -33,13 +33,14 @@ abstract final class AppTheme {
         readCard: AppPalette.white,
         readBorder: AppPalette.slate100,
         iconTile: AppPalette.mist,
+        chipBorder: AppPalette.slate400,
         skeleton: AppPalette.slate200,
         emptyHalo: AppPalette.mist,
         errorHalo: Color(0xFFFBE4E2),
         snackbarBackground: AppPalette.ink,
         snackbarForeground: AppPalette.white,
         snackbarAction: AppPalette.amber,
-        readOpacity: 0.55,
+        readOpacity: 0.45,
       ),
     );
   }
@@ -70,13 +71,14 @@ abstract final class AppTheme {
         readCard: AppPalette.nightSurface,
         readBorder: AppPalette.nightSurface,
         iconTile: AppPalette.nightSurface,
+        chipBorder: AppPalette.nightOutlineStrong,
         skeleton: AppPalette.nightSurfaceHigh,
         emptyHalo: AppPalette.nightSurfaceHigh,
         errorHalo: Color(0xFF3A1E22),
         snackbarBackground: AppPalette.mist,
         snackbarForeground: AppPalette.ink,
         snackbarAction: AppPalette.cyan,
-        readOpacity: 0.5,
+        readOpacity: 0.45,
       ),
     );
   }
@@ -99,6 +101,8 @@ abstract final class AppTheme {
         titleMedium: text.titleMedium?.copyWith(height: 1.25),
         bodyMedium: text.bodyMedium?.copyWith(height: 1.45),
       ),
+      // Compact header: bold "Notices" on the left, "Mark all read" on the
+      // right, both lined up with the cards below.
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
@@ -106,20 +110,38 @@ abstract final class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: text.headlineSmall?.copyWith(
-          fontWeight: FontWeight.w700,
+        toolbarHeight: 52,
+        titleSpacing: _spacing.lg,
+        actionsPadding: EdgeInsetsDirectional.only(end: _spacing.lg),
+        titleTextStyle: text.titleLarge?.copyWith(
+          fontSize: 20,
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.2,
         ),
       ),
+      // Small pill chips: filled cyan when picked, outlined grey otherwise.
       chipTheme: ChipThemeData(
-        shape: StadiumBorder(side: BorderSide(color: scheme.outline)),
-        side: BorderSide(color: scheme.outline),
+        shape: StadiumBorder(side: BorderSide(color: noticeColors.chipBorder)),
+        side: BorderSide(color: noticeColors.chipBorder),
         backgroundColor: scheme.surface,
         selectedColor: scheme.primary,
-        labelStyle: text.labelLarge?.copyWith(color: scheme.onSurface),
-        secondaryLabelStyle: text.labelLarge?.copyWith(color: scheme.onPrimary),
+        labelStyle: text.bodyMedium?.copyWith(
+          fontSize: 14,
+          height: 1.2,
+          color: scheme.onSurfaceVariant,
+        ),
+        secondaryLabelStyle: text.bodyMedium?.copyWith(
+          fontSize: 14,
+          height: 1.2,
+          color: scheme.onPrimary,
+        ),
         checkmarkColor: scheme.onPrimary,
         showCheckmark: false,
-        padding: EdgeInsets.symmetric(horizontal: _spacing.xs),
+        padding: EdgeInsets.symmetric(
+          horizontal: _spacing.md + _spacing.xxs,
+          vertical: _spacing.xs,
+        ),
+        labelPadding: EdgeInsets.zero,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
@@ -128,8 +150,15 @@ abstract final class AppTheme {
           color: noticeColors.snackbarForeground,
         ),
         actionTextColor: noticeColors.snackbarAction,
+        elevation: 0,
+        insetPadding: EdgeInsets.fromLTRB(
+          _spacing.md,
+          0,
+          _spacing.md,
+          _spacing.md,
+        ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(_spacing.radiusSm),
+          borderRadius: BorderRadius.circular(_spacing.radiusMd),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(

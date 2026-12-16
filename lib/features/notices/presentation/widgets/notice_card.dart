@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/localization/relative_time.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -8,8 +8,9 @@ import 'notice_category_icon.dart';
 
 /// One notice. Tapping opens it in place; there is no detail screen.
 ///
-/// Unread does not rely on colour alone: unread cards have a bold title,
-/// a dot with the word "New" and full strength; read cards fade back.
+/// The card expands to show the full text. Unread does not rely on colour
+/// alone: unread cards carry the word "New" and full strength; read cards
+/// fade back.
 class NoticeCard extends StatelessWidget {
   const NoticeCard({
     super.key,
@@ -50,6 +51,7 @@ class NoticeCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(spacing.radiusMd),
           side: BorderSide(
             color: unread ? noticeColors.unreadBorder : noticeColors.readBorder,
+            width: 1.5,
           ),
         ),
         child: InkWell(
@@ -57,7 +59,7 @@ class NoticeCard extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(spacing.md),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Semantics(
                   button: true,
@@ -83,15 +85,17 @@ class NoticeCard extends StatelessWidget {
                                   ? TextOverflow.visible
                                   : TextOverflow.ellipsis,
                               style: text.titleSmall?.copyWith(
-                                fontWeight: unread
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
+                                fontSize: 15,
+                                height: 1.3,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                             SizedBox(height: spacing.xxs),
                             Text(
                               meta,
                               style: text.bodySmall?.copyWith(
+                                fontSize: 13,
+                                height: 1.3,
                                 color: colors.onSurfaceVariant,
                               ),
                             ),
@@ -127,32 +131,18 @@ class _NewTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final spacing = context.spacing;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: spacing.sm,
-          height: spacing.sm,
-          decoration: BoxDecoration(
-            color: colors.primary,
-            shape: BoxShape.circle,
-          ),
-        ),
-        SizedBox(width: spacing.xs),
-        Text(
-          'notice.new'.tr(),
-          style: context.textStyles.labelLarge?.copyWith(
-            color: colors.primary,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ],
+    return Text(
+      'notice.new'.tr(),
+      style: context.textStyles.labelLarge?.copyWith(
+        fontSize: 14,
+        color: context.colors.primary,
+        fontWeight: FontWeight.w700,
+      ),
     );
   }
 }
 
+/// The opened notice's full text, inside the expanded card.
 class _NoticeBody extends StatelessWidget {
   const _NoticeBody({required this.notice, required this.onLinkTap});
 
@@ -164,17 +154,15 @@ class _NoticeBody extends StatelessWidget {
     final spacing = context.spacing;
     final link = notice.link;
     return Padding(
-      // Lines the body up with the title, past the icon tile.
-      padding: EdgeInsetsDirectional.only(
-        top: spacing.md,
-        start: spacing.iconTile + spacing.md,
-      ),
+      padding: EdgeInsets.only(top: spacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             notice.body(context.locale.languageCode),
-            style: context.textStyles.bodyMedium,
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
           ),
           if (link != null && notice.hasLink) ...[
             SizedBox(height: spacing.md),

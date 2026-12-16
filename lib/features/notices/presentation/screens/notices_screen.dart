@@ -1,16 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/localization/app_locales.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/notice.dart';
+import '../../domain/entities/notice_category.dart';
 import '../controllers/notice_filter.dart';
 import '../controllers/notices_controller.dart';
 import '../widgets/debug_switches_sheet.dart';
 import '../widgets/notice_actions.dart';
 import '../widgets/notice_card.dart';
+import '../widgets/notice_category_icon.dart';
 import '../widgets/notice_filter_bar.dart';
 import '../widgets/notice_skeleton_list.dart';
 import '../widgets/notice_state_view.dart';
@@ -44,18 +46,18 @@ class NoticesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('app.title'.tr()),
+        // The header matches the design: title and "Mark all read". Debug
+        // builds add a bug icon for the fail switches. Long-press the title
+        // for language.
+        title: Semantics(
+          onLongPressHint: 'actions.moreOptions'.tr(),
+          child: GestureDetector(
+            onLongPress: () => DebugSwitchesSheet.show(context),
+            child: Text('app.title'.tr()),
+          ),
+        ),
         actions: [
           if (hasNotices) _MarkAllReadButton(actions: actions),
-          IconButton(
-            tooltip: 'actions.changeLanguage'.tr(),
-            icon: const Icon(Icons.translate_rounded),
-            onPressed: () => context.setLocale(
-              AppLocales.isBangla(context.locale)
-                  ? AppLocales.en
-                  : AppLocales.bn,
-            ),
-          ),
           if (kDebugMode)
             IconButton(
               tooltip: 'actions.debugMenu'.tr(),
@@ -86,8 +88,19 @@ class _MarkAllReadButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Disabled at zero, which also swallows a quick second tap.
     final unread = ref.watch(unreadCountProvider);
+    final colors = context.colors;
     return TextButton(
       onPressed: unread == 0 ? null : actions.markAllRead,
+      style: TextButton.styleFrom(
+        // No side padding so the label lines up with the cards' edge.
+        padding: EdgeInsets.zero,
+        minimumSize: const Size(48, 48),
+        foregroundColor: colors.primary,
+        textStyle: context.textStyles.labelLarge?.copyWith(
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
       child: Text('actions.markAllRead'.tr()),
     );
   }
@@ -118,7 +131,8 @@ class _NoticeList extends ConsumerWidget {
                 spacing.xl,
               ),
               itemCount: visible.length,
-              separatorBuilder: (_, _) => SizedBox(height: spacing.sm),
+              separatorBuilder: (_, _) =>
+                  SizedBox(height: spacing.sm + spacing.xxs),
               itemBuilder: (context, index) {
                 final notice = visible[index];
                 return _SwipeToToggle(
@@ -204,12 +218,16 @@ class _EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final spacing = context.spacing;
     return NoticeStateView(
-      icon: Icons.campaign_rounded,
+      // Same megaphone as the Exams cards, as in the Empty wireframe.
+      artwork: NoticeGlyph(
+        category: NoticeCategory.exams,
+        size: spacing.xxl + spacing.lg,
+      ),
       title: 'states.emptyTitle'.tr(),
       message: 'states.emptyMessage'.tr(),
       haloColor: context.noticeColors.emptyHalo,
-      iconColor: context.colors.primary,
     );
   }
 }
@@ -247,8 +265,9 @@ class _ErrorView extends StatelessWidget {
       icon: Icons.warning_amber_rounded,
       title: 'states.errorTitle'.tr(),
       message: 'states.errorMessage'.tr(),
+      // Coral (#E5484D, the theme's error colour) on a soft coral circle.
       haloColor: context.noticeColors.errorHalo,
-      iconColor: context.colors.onSurfaceVariant,
+      iconColor: context.colors.error,
       actionLabel: 'actions.retry'.tr(),
       onAction: onRetry,
     );

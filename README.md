@@ -31,13 +31,13 @@ flutter test
 | State | How to see it |
 |---|---|
 | Loading (skeletons) | Start the app. The mock API answers after **5 seconds** (`loadDelay` in `mock_notice_api_adapter.dart`). |
-| Empty | Comment out the marked line `..._db!.values,` in `MockNoticeApiAdapter._getNotices`, or turn on **Answer loads with no notices** in the debug sheet (bug icon) and pull to refresh. |
-| Error | Turn off Wi-Fi and mobile data, then start the app or tap Retry. Turn it back on and tap **Retry**. Or turn on **Fail the next load** in the debug sheet. |
+| Empty | Comment out the marked line `..._db!.values,` in `MockNoticeApiAdapter._getNotices`, or turn on **Answer loads with no notices** in the debug sheet (bug icon in the header) and pull to refresh. |
+| Error | Turn off Wi-Fi and mobile data, then start the app or tap Retry. Turn it back on and tap **Retry**. With notices already on screen, **Fail the next load** in the debug sheet only fails the next refresh: the list stays and a "Couldn't refresh" snackbar shows. |
 | All caught up | Pick the **Unread** chip and open or mark all notices read. |
-| Rollback | Turn on **Fail the next save**, then open an unread notice. It flips to read, then back to unread with a "Couldn't mark as read · Retry" snackbar. |
+| Rollback | Turn on **Fail the next save**, then open an unread notice. It flips to read, then closes and goes back to unread with a "Couldn't mark as read · RETRY" snackbar. |
 | Read state after restart | Open a notice, kill the app, start it again. |
 
-The bug icon and debug sheet only show in debug builds (`kDebugMode`).
+Tap the bug icon in the header to open the debug sheet with the fail switches. The bug icon and the switches only show in debug builds (`kDebugMode`). The language switch is in the same sheet, also reachable in any build by long-pressing the **Notices** title.
 
 ## Project layout
 
@@ -104,8 +104,9 @@ survive a restart.
   view can all be pulled down; on the error view it works like Retry.
 - **Pull to refresh keeps the list.** A failed refresh keeps what is on screen
   and shows a snackbar instead of replacing the list with the error view.
-- **Unread is obvious without colour.** Unread cards have a bold title and a
-  dot with the word "New"; read cards fade back (opacity from the theme).
+- **Unread is obvious without colour.** Unread cards carry the word "New";
+  read cards fade back (opacity from the theme). The Unread chip carries the
+  unread count badge, which counts down the moment a notice is opened.
   Screen readers hear "Unread" or "Read" first.
 - **The open notice stays put in the Unread view.** Opening a notice marks it
   read, but it stays on screen until it is closed or the chip changes, so it
@@ -126,7 +127,7 @@ survive a restart.
 
 ## Bonus done
 
-- Category chips (Exams, Classes, General).
+- Category chips (Exams, Classes); General notices show under All.
 - Swipe a card either way to mark read or unread, with Undo.
 - Attachment chip when a notice has a link (tap copies the link).
 
@@ -136,7 +137,8 @@ survive a restart.
   copies the link instead.
 - Widget and golden tests; there are unit tests for the controller only.
 - Manual light/dark and language settings screen: theme follows the system,
-  language toggles from the app bar.
+  language switches from the options sheet (long-press the title), so the
+  header stays exactly as in the design.
 
 ## With more time
 

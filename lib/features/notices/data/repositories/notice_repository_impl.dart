@@ -7,11 +7,7 @@ import '../datasources/notice_local_data_source.dart';
 import '../datasources/notice_remote_data_source.dart';
 
 class NoticeRepositoryImpl implements NoticeRepository {
-  NoticeRepositoryImpl({
-    required NoticeRemoteDataSource remote,
-    required NoticeLocalDataSource local,
-  }) : _remote = remote,
-       _local = local;
+  NoticeRepositoryImpl({required this._remote, required this._local});
 
   final NoticeRemoteDataSource _remote;
   final NoticeLocalDataSource _local;

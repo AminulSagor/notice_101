@@ -9,7 +9,8 @@
     "changeLanguage": "Change language",
     "debugMenu": "Debug switches",
     "markRead": "Mark as read",
-    "markUnread": "Mark as unread"
+    "markUnread": "Mark as unread",
+    "moreOptions": "More options"
   },
   "language": {
     "switchTo": "বাংলা"

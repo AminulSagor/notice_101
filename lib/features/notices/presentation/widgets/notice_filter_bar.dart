@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/localization/relative_time.dart';
@@ -8,15 +8,16 @@ import '../../domain/entities/notice_category.dart';
 import '../controllers/notice_filter.dart';
 import '../controllers/notices_controller.dart';
 
-/// All / Unread (with the unread count badge) / category chips.
+/// All / Unread (with the unread count badge) / Exams / Classes, as in the
+/// design. General notices show under All.
 class NoticeFilterBar extends ConsumerWidget {
   const NoticeFilterBar({super.key});
 
   static final List<NoticeFilter> _filters = [
     const NoticeFilter.all(),
     const NoticeFilter.unread(),
-    for (final category in NoticeCategory.values)
-      NoticeFilter.category(category),
+    const NoticeFilter.category(NoticeCategory.exams),
+    const NoticeFilter.category(NoticeCategory.classes),
   ];
 
   @override
@@ -40,7 +41,7 @@ class NoticeFilterBar extends ConsumerWidget {
                 _FilterChip(
                   filter: filter,
                   isSelected: filter == selected,
-                  unreadCount: filter is UnreadNoticesFilter ? unread : 0,
+                  unreadCount: filter is UnreadNoticesFilter ? unread : null,
                   onSelected: () {
                     ref.read(expandedNoticeProvider.notifier).collapse();
                     ref
@@ -66,7 +67,9 @@ class _FilterChip extends StatelessWidget {
 
   final NoticeFilter filter;
   final bool isSelected;
-  final int unreadCount;
+
+  /// Set on the Unread chip only; drawn as a small count badge.
+  final int? unreadCount;
   final VoidCallback onSelected;
 
   String get _labelKey => switch (filter) {
@@ -79,6 +82,7 @@ class _FilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final spacing = context.spacing;
+    final count = unreadCount ?? 0;
     return ChoiceChip(
       selected: isSelected,
       onSelected: (_) => onSelected(),
@@ -86,20 +90,29 @@ class _FilterChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(_labelKey.tr()),
-          if (unreadCount > 0) ...[
-            SizedBox(width: spacing.xs + spacing.xxs),
-            _CountBadge(count: unreadCount, inverted: isSelected),
+          if (count > 0) ...[
+            SizedBox(width: spacing.xs + spacing.xxs / 2),
+            _CountBadge(count: count, inverted: isSelected),
           ],
         ],
       ),
-      labelStyle: context.textStyles.labelLarge?.copyWith(
-        color: isSelected ? colors.onPrimary : colors.onSurface,
+      visualDensity: const VisualDensity(vertical: -4),
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      side: BorderSide(
+        color: isSelected ? colors.primary : context.noticeColors.chipBorder,
+      ),
+      labelStyle: context.textStyles.bodyMedium?.copyWith(
+        fontSize: 14,
+        height: 1.2,
+        color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
         fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
       ),
     );
   }
 }
 
+/// Unread count on the Unread chip. It counts down the moment a notice is
+/// opened, because the count is derived from the optimistic list.
 class _CountBadge extends StatelessWidget {
   const _CountBadge({required this.count, required this.inverted});
 
@@ -110,30 +123,39 @@ class _CountBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final spacing = context.spacing;
+    final digits = localizeDigits('$count', context.locale);
     return Semantics(
-      label: 'notice.unreadCount'.tr(
-        args: [localizeDigits('$count', context.locale)],
-      ),
+      label: 'notice.unreadCount'.tr(args: [digits]),
       excludeSemantics: true,
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 180),
         transitionBuilder: (child, animation) =>
             ScaleTransition(scale: animation, child: child),
+        // Small round badge, a bit shorter than the label, so the chip keeps
+        // its size. Cyan on pale mist; white with cyan when the chip is picked.
         child: Container(
           key: ValueKey(count),
+          height: spacing.lg + spacing.xxs / 2,
+          constraints: BoxConstraints(minWidth: spacing.lg + spacing.xxs / 2),
           padding: EdgeInsets.symmetric(
-            horizontal: spacing.xs + spacing.xxs,
-            vertical: spacing.xxs,
+            horizontal: spacing.xs + spacing.xxs / 2,
           ),
+          alignment: Alignment.center,
           decoration: ShapeDecoration(
             shape: const StadiumBorder(),
-            color: inverted ? colors.onPrimary : colors.primary,
+            color: inverted ? colors.onPrimary : colors.primaryContainer,
           ),
           child: Text(
-            localizeDigits('$count', context.locale),
+            digits,
+            textHeightBehavior: const TextHeightBehavior(
+              applyHeightToFirstAscent: false,
+              applyHeightToLastDescent: false,
+            ),
             style: context.textStyles.labelSmall?.copyWith(
+              fontSize: 11,
+              height: 1,
               fontWeight: FontWeight.w700,
-              color: inverted ? colors.primary : colors.onPrimary,
+              color: colors.primary,
             ),
           ),
         ),
