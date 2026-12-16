@@ -150,7 +150,17 @@ survive a restart.
 
 ## Screenshots and recording
 
-Put them in `docs/screenshots/` (see the list there).
+All on one phone. Files are in [`docs/screenshots/`](docs/screenshots/).
+
+| Notices | Notice opened | Save failed (rollback) | Loading |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/01_notices.jpg" width="200"> | <img src="docs/screenshots/02_notice_opened.jpg" width="200"> | <img src="docs/screenshots/03_save_failed.jpg" width="200"> | <img src="docs/screenshots/04_loading.jpg" width="200"> |
+
+| Empty | Error (dark, Bangla) | All caught up | Dark mode, Bangla |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/05_empty.jpg" width="200"> | <img src="docs/screenshots/06_error.jpg" width="200"> | <img src="docs/screenshots/07_caught_up.jpg" width="200"> | <img src="docs/screenshots/08_dark_bangla.jpg" width="200"> |
+
+Screen recording (30 seconds): _link to be added_
 
 ## AI usage log
 
