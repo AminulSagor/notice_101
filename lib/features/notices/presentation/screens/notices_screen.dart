@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,9 +45,9 @@ class NoticesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        // The header matches the design: title and "Mark all read". Debug
-        // builds add a bug icon for the fail switches. Long-press the title
-        // for language.
+        // The header matches the design: title and "Mark all read", plus a
+        // bug icon for the fail switches (in every build, so reviewers can
+        // use them on a release APK). Long-press the title for language.
         title: Semantics(
           onLongPressHint: 'actions.moreOptions'.tr(),
           child: GestureDetector(
@@ -58,12 +57,11 @@ class NoticesScreen extends ConsumerWidget {
         ),
         actions: [
           if (hasNotices) _MarkAllReadButton(actions: actions),
-          if (kDebugMode)
-            IconButton(
-              tooltip: 'actions.debugMenu'.tr(),
-              icon: const Icon(Icons.bug_report_outlined),
-              onPressed: () => DebugSwitchesSheet.show(context),
-            ),
+          IconButton(
+            tooltip: 'actions.debugMenu'.tr(),
+            icon: const Icon(Icons.bug_report_outlined),
+            onPressed: () => DebugSwitchesSheet.show(context),
+          ),
         ],
       ),
       body: SafeArea(

@@ -37,7 +37,7 @@ flutter test
 | Rollback | Turn on **Fail the next save**, then open an unread notice. It flips to read, then closes and goes back to unread with a "Couldn't mark as read · RETRY" snackbar. |
 | Read state after restart | Open a notice, kill the app, start it again. |
 
-Tap the bug icon in the header to open the debug sheet with the fail switches. The bug icon and the switches only show in debug builds (`kDebugMode`). The language switch is in the same sheet, also reachable in any build by long-pressing the **Notices** title.
+Tap the bug icon in the header to open the debug sheet with the fail switches and the language switch (long-pressing the **Notices** title opens it too). It shows in every build, release included, so the error and rollback states can be checked from the release APK.
 
 ## Project layout
 
