@@ -16,7 +16,14 @@ class NoticeApp extends ConsumerWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
-      localizationsDelegates: context.localizationDelegates,
+      localizationsDelegates: [
+        ...context.localizationDelegates,
+        // easy_localization only adds Flutter's own Material and Cupertino
+        // strings, but the widgets come from material_ui, which looks up its
+        // own. Without these, Bangla crashes with "No MaterialLocalizations
+        // found".
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       routerConfig: ref.watch(appRouterProvider),
